@@ -7,7 +7,7 @@
   (begin
     (define (->string-func interp)
       (let* ((v (stack-pop! interp)))
-        (stack-push! interp (value->display-string v))));displayの方がいい気がしてきた
+        (stack-push! interp (value->display-string v))))
 
     (define (string->number-func interp)
       (let* ((str (stack-pop! interp)))
@@ -15,19 +15,19 @@
             (if (string->number str)
                 (stack-push! interp (string->number str))
                 (stack-push! interp #f))
-            (interp-error! interp "TypeError" "the \"string->number\" func expects one string."))))
+            (interp-error! interp "TypeError" "the \"string->number\" func expects a string."))))
 
     (define (string->symbol-func interp)
       (let* ((str (stack-pop! interp)))
         (if (string? str)
             (stack-push! interp (make-symbol-value str))
-            (interp-error! interp "TypeError" "the \"string->symbol\" func expects one string."))))
+            (interp-error! interp "TypeError" "the \"string->symbol\" func expects a string."))))
 
     (define (symbol->string-func interp);string経由で変なsymbolも作れちゃうのは内緒
       (let* ((sym (stack-pop! interp)))
         (if (symbol-value? sym)
             (stack-push! interp (symbol-value-token sym))
-            (interp-error! interp "TypeError" "the \"symbol->string\" func expects one symbol-value"))))
+            (interp-error! interp "TypeError" "the \"symbol->string\" func expects a symbol."))))
 
     (define (char->integer-func interp)
       (let* ((ch (stack-pop! interp)))
