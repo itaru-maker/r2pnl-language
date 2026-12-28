@@ -16,7 +16,7 @@
                                                              "\" is already defined!"))
 		(env-define (interp-env interp)
                             (symbol-value-token name)
-                            (if (or (proc-value? value) (lambda-value? value))
+                            (if (lambda-value? value)
                                 (begin (name-callable value (symbol-value-token name))
                                        value)
                                 value)))
@@ -31,7 +31,7 @@
 	(if (symbol-value? name)
 	    (if (in-env? (interp-env interp) (symbol-value-token name))
 		(env-set! (interp-env interp) (symbol-value-token name)
-                          (if (or (lambda-value? value) (proc-value? value))
+                          (if (lambda-value? value)
                               (begin (name-callable value (symbol-value-token name))
                                      value)
                               value))
@@ -59,5 +59,5 @@
     
     (define var-func-dict
       `(("let" . ,let-func)
-	("set" . ,set-func)
+        ("set" . ,set-func)
         ("get" . ,get-func)))))
