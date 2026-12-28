@@ -22,7 +22,6 @@
         ("block?" . ,(make-pred block-value?))
         ("builtin?" . ,(make-pred builtin-func?))
         ("lambda?" . ,(make-pred lambda-value?))
-        ("proc?" . ,(make-pred proc-value?))
         ("r-paren?" . ,(make-pred (lambda (v) (eq? the-r-paren v))))
         ("l-paren?" . ,(make-pred (lambda (v) (eq? the-l-paren v))))
         ("error?" . ,(make-pred error-value?))))))
