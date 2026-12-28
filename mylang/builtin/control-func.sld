@@ -22,7 +22,7 @@
 
     (define (call-func interp)
       (let ((v (stack-pop! interp)))
-        (if (not (or (builtin-func? v) (lambda-value? v) (proc-value? v)))
+        (if (not (or (builtin-func? v) (lambda-value? v)))
             (interp-error! interp
                            "TypeError"
                            (string-append
