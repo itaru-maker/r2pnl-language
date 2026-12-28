@@ -7,7 +7,6 @@
    block-value-append!
    make-builtin-func builtin-func? builtin-func-name builtin-func-proc
    make-lambda-value lambda-value? lambda-value-body lambda-value-env lambda-value-line lambda-value-file lambda-value-name lambda-value-name-set!
-   make-proc-value proc-value? proc-value-body proc-value-line proc-value-file proc-value-name proc-value-name-set!
    name-callable
    make-error-value error-value? error-value-name error-value-message
    value->write-string
@@ -58,13 +57,6 @@
       (file lambda-value-file)
       (name lambda-value-name lambda-value-name-set!))
 
-    (define-record-type <proc-value>
-      (make-proc-value body line file name)
-      proc-value?
-      (body proc-value-body)
-      (line proc-value-line)
-      (file proc-value-file)
-      (name proc-value-name proc-value-name-set!))
 
     (define (name-callable callable name)
       (if (proc-value? callable)
@@ -95,10 +87,6 @@
 	     (string-append "<lambda"
                             (if (lambda-value-name value) (string-append " \"" (lambda-value-name value)"\"") "?")
                             (if (lambda-value-line value) (string-append " at " (number->string (lambda-value-line value))) "") ">"))
-            ((proc-value? value)
-	     (string-append "<proc"
-                            (if (proc-value-name value) (string-append " \"" (proc-value-name value) "\"") "?")
-                            (if (proc-value-line value) (string-append " at " (number->string (proc-value-line value))) "") ">"))
 	    ;;tokens
 	    ((r-paren? value) "<r-paren>")
 	    ((l-paren? value) "<l-paren>")
@@ -126,11 +114,6 @@
 	     (string-append "<lambda"
                             (if (lambda-value-name value) (string-append "\"" (lambda-value-name value)"\"") "?")
                             (if (lambda-value-line value) (string-append " at " (number->string (lambda-value-line value))) "") ">"))
-            ((proc-value? value)
-	     (string-append "<proc "
-                            (if (proc-value-name value) (string-append "\"" (proc-value-name value)"\"") "?")
-                            (if (proc-value-line value) (string-append "at " (number->string (proc-value-line value))) "") ">"))
-	    ;;tokens
 	    ((r-paren? value) "<r-paren>")
 	    ((l-paren? value) "<l-paren>")
             ((list-marker? value) "<list-marker>")
